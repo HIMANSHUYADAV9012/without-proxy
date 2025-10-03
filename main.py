@@ -155,12 +155,12 @@ async def scrape_user(username: str, max_retries: int = 2):
 
 # ================= Routes =================
 @app.get("/scrape/{username}")
-@limiter.limit("10/10minute")
+@limiter.limit("200/10minute")
 async def get_user(username: str, request: Request):
     return await scrape_user(username)
 
 @app.get("/proxy-image/")
-@limiter.limit("10/10minute")
+@limiter.limit("200/10minute")
 async def proxy_image(request: Request, url: str, max_retries: int = 2):
     for attempt in range(max_retries):
         headers = get_random_headers()
